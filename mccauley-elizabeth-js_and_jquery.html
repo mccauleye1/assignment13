@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JavaScript and jQuery Page</title>
+        <style>
+            /*Style goes here to make it pretty :) */
+            body {
+                background-color: #85a5d5;
+                font-family: Georgia;
+            }
+            h1 {
+                text-align: center;
+                font-style: italic;
+            }
+            #aboutThisPage{
+                text-align: center;
+            }
+            button{
+                background-color: #124ba2;
+                color:aliceblue;
+                border-radius: 3px;
+                border-color: aliceblue;
+                border-width: 2px;
+                padding: 10px;
+                font-family: Georgia;
+            }
+            button:hover{
+                background-color: #2263c4;
+            }
+            input{
+                background-color: #124ba2;
+                color:aliceblue;
+                border-radius: 3px;
+                border-color: aliceblue;
+                border-width: 2px;
+                padding: 10px;
+                font-family: Georgia; 
+            }
+            select{
+                background-color: #124ba2;
+                color:aliceblue;
+                border-radius: 3px;
+                border-color: aliceblue;
+                border-width: 2px;
+                padding: 10px;
+                font-family: Georgia; 
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>JavaScript & jQuery Component Lab</h1>
+            <div id="aboutThisPage">
+                <h3 class="bigText">About This Page</h3>
+                <p class="text">This webpage contains a Form for Event Signups (Component 1).<br>
+                    The form allows a user to select which event they would like to sign up for and then input their name,
+                    age or size of group, and date in order to sign-up for that event. 
+                    The sign-ups are also recorded in a list in the code.<br>
+                    This page also allows a user to cycle through and select a party theme (Component 2).<br>
+                    This section contains four buttons: 
+                    One to begin an automated cycling through theme images and descriptions, 
+                    Two to manually move forward or backward, 
+                    And one to select a theme and stop the cycling.<br>
+                    The jQuery Component of the page improves the user experience.<br>
+                    This section contains a dropdown allowing the user to select a specific font-size for the page.
+                    The text on the page grows and shrinks based upon that user input.
+                </p>
+            </div>
+            <div id="component1total">
+                <h3 class="bigText">Component 1: Event Sign Up</h3>
+                <form>
+                    <label for="signUpType" class="text">Choose your sign up:</label>
+                    <select id="signUpType" name="selectedOption">
+                        <option value="golfSimulator" class="text">Golf Simulator</option>
+                        <option value="escapeRoom" class="text">Escape Room</option>
+                        <option value="miniGolf" class="text">Mini Golf</option>
+                    </select>
+                </form>
+                <br>
+                <form id="signUpForm">
+                    <div id="namesInput">
+                        <label for="firstName" class="text">First Name:</label>
+                        <input type="text" id="firstName">
+                        <br>
+                        <br>
+                        <label for="lastName" class="text">Last Name:</label>
+                        <input type="text" id="lastName">
+                    </div>
+                    <br>
+                    <div id="groupSize">
+                        <label for="groupSizeAll" id="groupSizeLabel" class="text"></label>
+                        <input type="number" id="groupSizeAll">
+                        <br>
+                        <br>
+                    </div>
+                    <div id="ageInput">
+                        <label for="age" class="text">Age:</label>
+                        <input type="number" id="age">
+                        <br>
+                        <br>
+                    </div>
+                    <label for="dateOfVisit" class="text">Date of Visit:</label>
+                    <input type="date" id="dateOfVisit">
+                    <br>
+                    <br>
+                    <button type="submit" form="signUpForm" value="Submit" class="text">Submit</button>
+                </form>
+                <p id="submission" class="text"></p>
+            </div>
+        <!--Component 2-->    
+            <div class="component2total">
+                <h3 class="bigText">Component 2: Image Circulation | Event Theme</h3>
+                <figure>
+                    <img id="themeImage" src="" alt="" style="max-width:25%; border-radius:10px;" />
+                    <figcaption id="themeDescription" class="text"></figcaption>
+                </figure>
+                <div class="row">
+                    <button id="cycle" class="text">Cycle</button>
+                    <button id="next" class="text">Next</button>
+                    <button id="prev" class="text">Prev</button>
+                    <button id="select" class="text">Select</button>
+                </div>
+            </div>
+        <!--JQuery Element-->
+            <div>
+                <section class="card">
+                    <h3 class="bigText">jQuery Controls: Font Size</h3>
+                    <form>
+                        <label for="fontSizeChoice" class="text">Choose the font size:</label>
+                        <select id="fontSizeChoice" name="selectedFontOption">
+                            <option value="12px" style="font-size: 12px;">Aa</option>
+                            <option value="16px" style="font-size: 16px;">Aa</option>
+                            <option value="20px" style="font-size: 20px;">Aa</option>
+                        </select>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <!-- jQuery CDN (required for the assignment) -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <script>
+        //Component 1 Variables and lists
+            //Get IDs/Variables for Sign Up Dropdown to determine Form Type
+            const signUpType = document.getElementById("signUpType");
+            const signUpForm = document.getElementById("signUpForm");
+
+            //Get IDs/Variables for form Questions
+            const namesInput = document.getElementById("namesInput");
+            const firstName = document.getElementById("firstName");
+            const lastName = document.getElementById("lastName");
+            const ageInput = document.getElementById("ageInput");
+            const age = document.getElementById("age");
+            const dateOfVisit = document.getElementById("dateOfVisit");
+            const groupSize = document.getElementById("groupSize");
+            const groupSizeLabel = document.getElementById("groupSizeLabel");
+            const groupSizeAll = document.getElementById("groupSizeAll");
+            const submission = document.getElementById("submission");
+
+            //Variable to track what form is being used
+            let formType = "golfSimulator";
+
+            //Lists to Store Signups
+            let golfSimulatorSignUps = [["Elizabeth", "McCauley", "25", "2025-02-15"],
+                                        ["Adam", "Barry", "19", "2025-12-05"]
+                                        ];
+            let escapeRoomSignUps = [];
+            let miniGolfSignUps = [];
+
+        //Component 2 Variables and lists
+            //Get ID's/Variables for Theme Buttons
+            const cycle = document.getElementById("cycle");
+            const select = document.getElementById("select");
+            const next = document.getElementById("next");
+            const prev = document.getElementById("prev");
+
+            //Get ID's/Variables for Theme Showing
+            const themeImage = document.getElementById("themeImage");
+            const themeDescription = document.getElementById("themeDescription");
+
+            //List to store cycling images and descriptions
+            let themeImageList = ["https://m.media-amazon.com/images/I/715ORsFKmbL._AC_UF894,1000_QL80_.jpg",
+                                  "https://m.media-amazon.com/images/I/71zmtpGTA5L.jpg",
+                                  "https://m.media-amazon.com/images/I/81aLyoNQTWL.jpg",
+                                  "https://m.media-amazon.com/images/I/81qEkRe8JdL._AC_UF894,1000_QL80_.jpg"
+                                  ];
+            let themeDescriptionList = ["Enjoy a Pirate Themed Birthday Experience! Complete with buried treasure, sword fights, and ship tending lessons!",
+                                        "Experience the best birthday ever on a warm sunny beach! Collect special shells, build in the sand, and don't forget the beach bonfire!",
+                                        "Make your party special with a Mystery! Bring your best buds and search for the truth as your celebration progresses!",
+                                        "Welcome to your Winter Wonderful Birthday Celebration! No cold, all fun: Snow globes, falling flakes, and winter animals!"
+                                        ];
+            let themeName = ["Pirate Party",
+                             "Beach Bash",
+                             "Mystery Mix-up",
+                             "Winter Wonderful Celebration"
+                             ];
+
+            //Hides all form questions to begin
+            signUpForm.hidden = true;
+
+        //jQuery Component Variables
+            //Get ID's/Variables for font dropdown
+            const fontSizeChoice = document.getElementById("fontSizeChoice")
+
+        //Component 1: Sign Up Form Event Listeners and Functions
+            signUpType.addEventListener("change", function (){
+                const selectedSignUp = this.value;
+                updateFormQuestions(selectedSignUp);
+            });
+
+            signUpForm.addEventListener("submit", (event) => {
+                // Stop the page from reloading
+                event.preventDefault();
+                getValues();
+            });
+
+            //Function to update the form questions based o which form option the user input
+            function updateFormQuestions(version){
+                signUpForm.hidden = false;
+                groupSize.hidden = true;
+                ageInput.hidden = false;
+                formType = version;
+                if (version == "miniGolf"){
+                    groupSize.hidden = false;
+                    ageInput.hidden = true;
+                    groupSizeLabel.textContent = "Enter Group Size 1-10:";
+                } else if (version == "escapeRoom") {
+                    groupSize.hidden = false;
+                    ageInput.hidden = true;
+                    groupSizeLabel.textContent = "Enter Group Size 2-6:";
+                }
+            };                
+            //Function to get the values from the form
+            function getValues(){
+                let firstNameValue = firstName.value;
+                let lastNameValue = lastName.value;
+                let dateValue = dateOfVisit.value;
+                let groupSizeValue = groupSizeAll.value;
+                let ageValue = age.value;
+                let tempSignUp = [];
+                let submissionConfirmation = "Thank you "+firstNameValue+" "+lastNameValue+". Your Submission has been recorded.";
+                if (formType == "golfSimulator"){
+                    tempSignUp.push(firstNameValue);
+                    tempSignUp.push(lastNameValue);
+                    tempSignUp.push(ageValue);
+                    tempSignUp.push(dateValue);
+                    golfSimulatorSignUps.push(tempSignUp);
+                    submission.textContent = submissionConfirmation;
+                } else if (formType == "escapeRoom"){
+                    tempSignUp.push(firstNameValue);
+                    tempSignUp.push(lastNameValue);
+                    tempSignUp.push(groupSizeValue);
+                    tempSignUp.push(dateValue);
+                    escapeRoomSignUps.push(tempSignUp);
+                    submission.textContent = submissionConfirmation;
+                } else if (formType == "miniGolf"){
+                    tempSignUp.push(firstNameValue);
+                    tempSignUp.push(lastNameValue);
+                    tempSignUp.push(groupSizeValue);
+                    tempSignUp.push(dateValue);
+                    miniGolfSignUps.push(tempSignUp);
+                    submission.textContent = submissionConfirmation;
+                }
+            };
+
+        // Component 2: Includes Time Effect
+            //Initialize count for images to cycle
+            let count = 100;
+            let myInterval;
+            themeImage.src=themeImageList[0];
+            themeDescription.textContent = themeDescriptionList[0];
+
+            //Events to update the image and caption with button input
+            next.addEventListener("click", function (){
+                updateTheme(1);
+            });
+
+            prev.addEventListener("click", function (){
+                updateTheme(-1);    
+            });
+
+            cycle.addEventListener("click", function (){
+                updateTheme(1);
+                myInterval = setInterval(function() {
+                    updateTheme(1);
+                }, 3000);
+            });
+
+            select.addEventListener("click", function(){
+                clearInterval(myInterval);
+                themeDescription.textContent = "You've choosen " + themeName[count%4] + " as your theme!";
+            });
+
+            function updateTheme(addsub){
+                count = count + (addsub);
+                themeImage.src=themeImageList[count%4];
+                themeDescription.textContent = themeDescriptionList[count%4]; 
+            };
+
+        //JQuery selector and event and effect
+            $("#fontSizeChoice").change(function(){
+                var newSize = $(this).val();
+               // $(".text").css("font-size", newSize);
+               // $(".bigText").css("font-size", String(parseInt(newSize)+8)+"px");
+                $('.text').animate({ fontSize: newSize }, 300);
+                $('.bigText').animate({ fontSize: String(parseInt(newSize)+8)+"px" }, 300);
+            });
+
+        </script>
+    </body>
+</html>
